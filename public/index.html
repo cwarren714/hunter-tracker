@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Where is Hunter?</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+    <header class="top-bar">
+        <div class="brand">
+            <div class="dot"></div>
+            <div>
+                <h1>Where is Hunter?</h1>
+            </div>
+        </div>
+        <div class="actions">
+            <button id="addBtn" class="ghost hidden">Add location</button>
+            <button id="loginBtn" class="primary">Admin login</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="map-card">
+        <div class="map-header">
+          <div class="legend">
+            <span class="legend-item">
+              <span class="bullseye-icon"></span> Previous
+            </span>
+                    <span class="legend-item">
+                        <span class="bullseye-icon latest"></span> Latest
+                    </span>
+                </div>
+                <div id="status" class="status"></div>
+        </div>
+        <div class="map-wrapper">
+          <div id="map"></div>
+          <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <span>Loading locations...</span>
+          </div>
+        </div>
+      </section>
+
+        <section class="list-card">
+            <div class="list-header">
+                <h2>History</h2>
+                <p id="count" class="muted">Loading...</p>
+            </div>
+            <ul id="history"></ul>
+        </section>
+    </main>
+
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Admin login</h3>
+            <form id="loginForm">
+                <label>
+                    Password
+                    <input type="password" id="passwordInput" required />
+                </label>
+                <div class="modal-actions">
+                    <button type="button" class="ghost" data-close>Cancel</button>
+                    <button type="submit" class="primary">Unlock</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="addModal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Add a location</h3>
+        <form id="addForm">
+          <label>
+            Date & time (UTC)
+            <input type="datetime-local" id="dateInput" required />
+          </label>
+          <label>
+            City
+            <input type="text" id="cityInput" autocomplete="off" required />
+            <div id="citySuggestions" class="suggestions hidden"></div>
+          </label>
+          <label>
+            Latitude
+            <input type="number" id="latInput" step="0.01" min="-90" max="90" required />
+          </label>
+          <label>
+            Longitude
+            <input type="number" id="lonInput" step="0.01" min="-180" max="180" required />
+          </label>
+                <div class="modal-actions">
+                    <button type="button" class="ghost" data-close>Cancel</button>
+                    <button type="submit" class="primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="/main.js"></script>
+</body>
+
+</html>
